@@ -1,0 +1,9 @@
+* 
+!*.* 
+!LICENSE 
+!README 
+!Makefile
+!.gitignore
+
+input.txt
+output.txt
