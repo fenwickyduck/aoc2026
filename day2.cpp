@@ -27,6 +27,7 @@ std::string makeTravelLonger(const std::string& instruction) {
                 added = true; 
                 freq[considered] -= 1; 
                 if (freq[considered] == 0) freq.erase(considered); 
+                curIdx = i; 
             }
         }
         if (added) continue; 
@@ -37,6 +38,7 @@ std::string makeTravelLonger(const std::string& instruction) {
                 added = true; 
                 freq[considered] -= 1; 
                 if (freq[considered] == 0) freq.erase(considered); 
+                curIdx = i; 
             }
         }
         assert(added); 

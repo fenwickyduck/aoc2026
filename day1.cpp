@@ -14,6 +14,10 @@ int main() {
     }
     std::sort(container.rbegin(), container.rend()); 
     assert(container.size() >= 3); 
-    std::cout << container[0].second * container[1].second * container[2].second << '\n'; 
+    std::cout << 1ll * container[0].second * container[1].second * container[2].second << '\n'; 
+
+    std::sort(container.begin(), container.end()); 
+    assert(container.size() >= 3); 
+    std::cout << 1ll * container[0].second * container[1].second * container[2].second << '\n'; 
     return 0; 
 }
