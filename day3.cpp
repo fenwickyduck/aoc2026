@@ -7,33 +7,16 @@ std::vector<std::pair<int,int>> trees;
 int main() {
     freopen("input.txt", "r", stdin);
     freopen("output.txt", "w", stdout);
-
     std::string line; 
-    while (std::getline(std::cin, line)) {
+    while (std::getline(std::cin, line))
         grid.push_back(line); 
-    }
-
     N = grid.size(); 
     M = grid[0].size(); 
-    
     for (int i = 0; i < N; i++) 
         for (int j = 0; j < M; j++) 
             if (grid[i][j] == '#') 
                 trees.emplace_back(i, j); 
-
-    long long ans = 0; 
-    for (auto [i1, j1] : trees) {
-        for (auto [i2, j2] : trees) {
-            if (grid[i1][j1] == '.' || grid[i2][j2] == '.') continue; 
-            if (i1 != i2) continue; 
-            int len = j2 - j1; 
-            if (len > 0 && i1 - len >= 0) 
-                ans += (grid[i1 - len][j1] == '#' && grid[i1 - len][j2] == '#'); 
-        }
-    }
-    std::cout << ans << '\n'; 
-
-    ans = 0; 
+    long long ans1 = 0, ans2 = 0; 
     for (auto [i1, j1] : trees) {
         for (auto [i2, j2] : trees) {
             int a = i2 - i1; 
@@ -52,10 +35,13 @@ int main() {
             for (int k = 0; k < 4; k++)
                 ok &= (grid[ is[k] ][ js[k] ] == '#'); 
             if (!ok) continue; 
-            ans += 1; 
+            ans2 += 1;  
+            if (a == 0 || b == 0) ans1 += 1; 
         }
     }
-    assert(ans % 4 == 0); 
-    std::cout << ans / 4 << '\n'; 
+    assert(ans1 % 4 == 0); 
+    assert(ans2 % 4 == 0); 
+    std::cout << ans1 / 4 << '\n'; 
+    std::cout << ans2 / 4 << '\n'; 
     return 0; 
 }
